@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: cicd-app
-          image: YOUR_DOCKERHUB_USERNAME/cicd-kubernetes-lab:latest
+          image: enrita09docker/cicd-kubernetes-lab:latest
           ports:
             - containerPort: 3000
