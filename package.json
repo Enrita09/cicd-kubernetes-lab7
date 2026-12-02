@@ -1,5 +1,5 @@
 {
-  "name": "cicd-kubernetes-lab",
+  "name": "cicd-kubernetes-lab7",
   "version": "1.0.0",
   "scripts": {
     "start": "node server.js",
