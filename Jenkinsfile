@@ -1,5 +1,9 @@
 pipeline {
     agent any
+    
+    tools {
+        nodejs 'NodeJS-22'
+    }
 
     environment {
         IMAGE_NAME = 'enrita09docker/cicd-kubernetes-lab7'
