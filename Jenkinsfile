@@ -53,9 +53,9 @@ pipeline {
                     export PATH="/opt/kubectl:$PATH"
 
                     kubectl set image deployment/cicd-app \
-                    cicd-app=$IMAGE_NAME:$BUILD_NUMBER
+                    cicd-app=$IMAGE_NAME:$BUILD_NUMBER -n default
 
-                    kubectl rollout status deployment/cicd-app
+                    kubectl rollout status deployment/cicd-app -n default
                 '''
             }
         }
