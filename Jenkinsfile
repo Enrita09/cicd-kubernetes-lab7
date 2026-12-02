@@ -1,6 +1,7 @@
+
 pipeline {
     agent any
-    
+
     tools {
         nodejs 'NodeJS-22'
     }
@@ -32,14 +33,14 @@ pipeline {
                 )]) {
                     sh '''
                         export PATH="/opt/docker:$PATH"
-        
+
                         echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
-        
+
                         docker build -t $IMAGE_NAME:$BUILD_NUMBER -t $IMAGE_NAME:latest .
-        
+
                         docker push $IMAGE_NAME:$BUILD_NUMBER
                         docker push $IMAGE_NAME:latest
-        
+
                         docker logout
                     '''
                 }
@@ -49,6 +50,8 @@ pipeline {
         stage('Deploy to Kubernetes') {
             steps {
                 sh '''
+                    export PATH="/opt/kubectl:$PATH"
+
                     kubectl set image deployment/cicd-app \
                     cicd-app=$IMAGE_NAME:$BUILD_NUMBER
 
